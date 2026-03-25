@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Adrian Robert M. Guiao — Licensed Agricultural & Biosystems Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:#0a1628;
+  color:#e2eaf5;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.topo-bg{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:
+    repeating-radial-gradient(ellipse at 30% 40%,transparent 0,transparent 38px,rgba(30,180,120,0.04) 39px,transparent 40px),
+    repeating-radial-gradient(ellipse at 70% 60%,transparent 0,transparent 58px,rgba(30,180,120,0.03) 59px,transparent 60px),
+    repeating-radial-gradient(ellipse at 50% 30%,transparent 0,transparent 78px,rgba(56,130,220,0.03) 79px,transparent 80px);
+  pointer-events:none;z-index:0;
+}
+.grid-lines{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:linear-gradient(rgba(56,130,220,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(56,130,220,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;z-index:0;
+}
+
+/* LAYOUT */
+.wrap{position:relative;z-index:1;max-width:740px;margin:0 auto;padding:0 1.5rem 5rem;}
+
+/* HERO */
+.hero{
+  padding:3rem 0 1.5rem;
+  display:flex;gap:1.75rem;align-items:center;
+  flex-wrap:wrap;
+}
+.avatar{
+  width:90px;height:90px;border-radius:50%;
+  background:linear-gradient(135deg,#1e7a4f,#185fa5);
+  border:2px solid #1db47a;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Mono',monospace;
+  font-size:28px;font-weight:700;color:#fff;
+  flex-shrink:0;
+  box-shadow:0 0 28px rgba(29,180,122,0.3);
+}
+.coords{font-family:'Space Mono',monospace;font-size:11px;color:#1db47a;letter-spacing:1px;margin-bottom:6px;}
+.hero h1{font-size:2rem;font-weight:700;color:#e8f4ff;line-height:1.15;}
+.hero h2{font-size:12px;font-weight:500;color:#378add;margin-top:4px;letter-spacing:0.5px;text-transform:uppercase;}
+.badge-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.badge{padding:3px 12px;border-radius:4px;font-size:11px;font-weight:700;font-family:'Space Mono',monospace;letter-spacing:0.5px;}
+.b-green{background:rgba(29,180,122,0.15);color:#1db47a;border:1px solid rgba(29,180,122,0.3);}
+.b-blue{background:rgba(55,138,221,0.15);color:#85b7eb;border:1px solid rgba(55,138,221,0.3);}
+.b-amber{background:rgba(239,159,39,0.15);color:#fac775;border:1px solid rgba(239,159,39,0.3);}
+@keyframes ping{0%{transform:scale(1);opacity:1;}100%{transform:scale(2.5);opacity:0;}}
+.ping{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1db47a;animation:ping 1.5s ease-out infinite;margin-right:5px;vertical-align:middle;}
+
+/* NAV */
+nav{
+  display:flex;gap:4px;flex-wrap:wrap;
+  border-bottom:1px solid rgba(55,138,221,0.2);
+  margin-bottom:2rem;
+}
+.ntab{
+  padding:10px 18px;background:transparent;border:none;
+  border-bottom:2px solid transparent;
+  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;
+  color:#7a99bb;cursor:pointer;transition:all 0.15s;
+  margin-bottom:-1px;letter-spacing:0.3px;
+}
+.ntab:hover{color:#85b7eb;}
+.ntab.active{color:#1db47a;border-bottom-color:#1db47a;}
+
+/* SECTION LABEL */
+.sec-label{
+  font-family:'Space Mono',monospace;font-size:10px;color:#378add;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:rgba(55,138,221,0.2);}
+
+/* MAP */
+.map-container{
+  background:rgba(10,22,40,0.9);border:1px solid rgba(55,138,221,0.25);
+  border-radius:12px;padding:1.25rem;margin-bottom:1.5rem;
+}
+.map-title{font-family:'Space Mono',monospace;font-size:11px;color:#378add;letter-spacing:1.5px;margin-bottom:1rem;text-transform:uppercase;}
+.map-svg-wrap{position:relative;width:100%;border-radius:8px;overflow:hidden;background:#071020;border:1px solid rgba(55,138,221,0.15);}
+.map-svg-wrap svg{width:100%;height:auto;display:block;}
+@keyframes pulse-ring{0%{r:6;opacity:0.9;}100%{r:20;opacity:0;}}
+.pulse-ring{animation:pulse-ring 2s ease-out infinite;}
+@keyframes pulse-ring2{0%{r:6;opacity:0.6;}100%{r:28;opacity:0;}}
+.pulse-ring2{animation:pulse-ring2 2s ease-out infinite;animation-delay:0.5s;}
+.coord-panel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;}
+.coord-box{background:rgba(14,30,58,0.7);border:1px solid rgba(55,138,221,0.15);border-radius:7px;padding:0.7rem 0.9rem;text-align:center;}
+.coord-label{font-size:9px;color:#378add;font-family:'Space Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+.coord-val{font-size:13px;font-weight:700;color:#1db47a;font-family:'Space Mono',monospace;}
+
+/* ABOUT CARD */
+.card{
+  background:rgba(14,30,58,0.7);border:1px solid rgba(55,138,221,0.18);
+  border-radius:10px;padding:1.25rem;margin-bottom:1rem;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.card:hover{border-color:rgba(29,180,122,0.4);transform:translateY(-2px);}
+.card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;}
+.card-icon{width:42px;height:42px;border-radius:8px;background:rgba(29,180,122,0.12);border:1px solid rgba(29,180,122,0.25);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.card-title{font-size:15px;font-weight:700;color:#e8f4ff;}
+.card-sub{font-size:12px;color:#1db47a;font-family:'Space Mono',monospace;margin-top:2px;}
+.card-body{font-size:13px;color:#8faabf;line-height:1.75;}
+.card-body ul{padding-left:1.1rem;margin-top:6px;}
+.card-body li{margin-bottom:5px;}
+
+/* PROJECT CARDS */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:480px){.cards-grid{grid-template-columns:1fr;}}
+.proj-card{
+  background:rgba(14,30,58,0.7);border:1px solid rgba(55,138,221,0.18);
+  border-radius:10px;padding:1.2rem;cursor:pointer;
+  transition:all 0.2s;
+}
+.proj-card:hover{border-color:rgba(29,180,122,0.5);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+.proj-icon{font-size:30px;margin-bottom:8px;}
+.proj-tag{font-size:10px;font-family:'Space Mono',monospace;color:#1db47a;background:rgba(29,180,122,0.1);border:1px solid rgba(29,180,122,0.2);border-radius:3px;padding:2px 8px;display:inline-block;margin-bottom:8px;}
+.proj-title{font-size:14px;font-weight:700;color:#e8f4ff;margin-bottom:5px;}
+.proj-desc{font-size:12px;color:#8faabf;line-height:1.6;}
+.proj-more{font-size:11px;color:#378add;font-family:'Space Mono',monospace;margin-top:10px;}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:1.5rem;}
+.timeline::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:1px;background:rgba(55,138,221,0.2);}
+.tl-item{position:relative;margin-bottom:1.5rem;}
+.tl-dot{position:absolute;left:-1.5rem;top:5px;width:11px;height:11px;border-radius:50%;background:#1db47a;border:2px solid #0a1628;box-shadow:0 0 8px rgba(29,180,122,0.5);}
+.tl-date{font-family:'Space Mono',monospace;font-size:10px;color:#378add;letter-spacing:1px;margin-bottom:4px;}
+.tl-title{font-size:14px;font-weight:700;color:#e8f4ff;}
+.tl-org{font-size:12px;color:#1db47a;margin-top:2px;}
+.tl-desc{font-size:12px;color:#8faabf;margin-top:6px;line-height:1.65;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:480px){.skills-grid{grid-template-columns:1fr;}}
+.skill-item{background:rgba(14,30,58,0.7);border:1px solid rgba(55,138,221,0.15);border-radius:8px;padding:0.9rem 1rem;}
+.skill-name{font-size:13px;font-weight:600;color:#c8dff0;margin-bottom:8px;}
+.skill-bar{height:4px;border-radius:2px;background:rgba(55,138,221,0.1);overflow:hidden;}
+.skill-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#1db47a,#378add);width:0;transition:width 1.2s ease;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.skill-tag{font-size:10px;font-family:'Space Mono',monospace;color:#7a99bb;background:rgba(55,138,221,0.08);border:1px solid rgba(55,138,221,0.15);border-radius:3px;padding:2px 7px;}
+
+/* MODAL */
+.modal-bg{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(5,12,25,0.88);z-index:100;
+  display:flex;align-items:center;justify-content:center;padding:1.5rem;
+  opacity:0;pointer-events:none;transition:opacity 0.2s;
+}
+.modal-bg.open{opacity:1;pointer-events:all;}
+.modal{
+  background:#0d1f3c;border:1px solid rgba(29,180,122,0.35);
+  border-radius:14px;max-width:520px;width:100%;
+  padding:2rem;position:relative;
+  transform:translateY(20px);transition:transform 0.2s;
+  max-height:90vh;overflow-y:auto;
+}
+.modal-bg.open .modal{transform:translateY(0);}
+.modal-close{position:absolute;top:14px;right:16px;background:transparent;border:none;color:#7a99bb;font-size:22px;cursor:pointer;line-height:1;}
+.modal-close:hover{color:#e2eaf5;}
+.modal-icon{font-size:38px;margin-bottom:10px;}
+.modal-title{font-size:18px;font-weight:700;color:#e8f4ff;margin-bottom:5px;}
+.modal-tag{font-size:10px;font-family:'Space Mono',monospace;color:#1db47a;background:rgba(29,180,122,0.1);border:1px solid rgba(29,180,122,0.2);border-radius:3px;padding:2px 9px;display:inline-block;margin-bottom:14px;}
+.modal-body{font-size:13px;color:#8faabf;line-height:1.8;}
+.modal-body b{color:#e8f4ff;}
+.modal-body ul{padding-left:1.1rem;margin-top:8px;}
+.modal-body li{margin-bottom:6px;}
+.modal-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.tool-chip{font-size:10px;font-family:'Space Mono',monospace;color:#85b7eb;background:rgba(55,138,221,0.1);border:1px solid rgba(55,138,221,0.2);border-radius:3px;padding:3px 9px;}
+
+/* CONTACT FORM */
+.form-card{background:rgba(14,30,58,0.7);border:1px solid rgba(55,138,221,0.18);border-radius:10px;padding:1.75rem;}
+.form-row{margin-bottom:1.1rem;}
+.form-label{font-size:11px;font-family:'Space Mono',monospace;color:#378add;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:7px;}
+.form-input,.form-textarea{
+  width:100%;background:rgba(10,22,40,0.8);
+  border:1px solid rgba(55,138,221,0.2);border-radius:7px;
+  padding:11px 14px;font-family:'Space Grotesk',sans-serif;
+  font-size:13px;color:#e2eaf5;outline:none;transition:border-color 0.15s;
+}
+.form-input:focus,.form-textarea:focus{border-color:rgba(29,180,122,0.5);}
+.form-textarea{resize:vertical;min-height:110px;}
+.form-input::placeholder,.form-textarea::placeholder{color:#4a6070;}
+.form-btn{
+  width:100%;padding:13px;border-radius:8px;
+  background:linear-gradient(135deg,#1db47a,#185fa5);
+  border:none;color:#fff;font-family:'Space Grotesk',sans-serif;
+  font-size:14px;font-weight:700;cursor:pointer;
+  transition:opacity 0.15s,transform 0.15s;letter-spacing:0.3px;
+  margin-top:0.5rem;
+}
+.form-btn:hover{opacity:0.9;transform:translateY(-1px);}
+.form-btn:active{transform:translateY(1px);}
+.form-success{text-align:center;padding:2.5rem 1rem;display:none;}
+.form-success .s-icon{font-size:48px;margin-bottom:14px;}
+.form-success p{font-size:14px;color:#1db47a;font-family:'Space Mono',monospace;line-height:1.8;}
+.contact-info{display:flex;flex-direction:column;gap:9px;margin-top:1.25rem;}
+.c-row{display:flex;align-items:center;gap:10px;font-size:12px;color:#85b7eb;font-family:'Space Mono',monospace;}
+.c-ico{width:30px;height:30px;border-radius:6px;background:rgba(29,180,122,0.1);border:1px solid rgba(29,180,122,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem 0 0;font-family:'Space Mono',monospace;font-size:10px;color:rgba(55,138,221,0.35);letter-spacing:1px;}
+
+.hidden{display:none;}
+
+/* FADE IN */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.section-wrap{animation:fadeUp 0.35s ease both;}
+
+/* RESPONSIVE */
+@media(max-width:520px){
+  .hero h1{font-size:1.5rem;}
+  .coord-panel{grid-template-columns:1fr 1fr;}
+  .coord-panel .coord-box:last-child{grid-column:span 2;}
+}
+</style>
+</head>
+<body>
+
+<div class="topo-bg"></div>
+<div class="grid-lines"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="avatar">AG</div>
+    <div>
+      <div class="coords" id="live-coords">// scanning coordinates...</div>
+      <h1>Adrian Robert M. Guiao</h1>
+      <h2>Licensed Agricultural &amp; Biosystems Engineer</h2>
+      <div class="badge-row">
+        <span class="badge b-green"><span class="ping"></span>Available</span>
+        <span class="badge b-blue">QGIS Certified</span>
+        <span class="badge b-amber">Land &amp; Water Resources</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <button class="ntab active" onclick="show('map',this)">Live Map</button>
+    <button class="ntab" onclick="show('about',this)">About</button>
+    <button class="ntab" onclick="show('projects',this)">Projects</button>
+    <button class="ntab" onclick="show('experience',this)">Experience</button>
+    <button class="ntab" onclick="show('skills',this)">Skills</button>
+    <button class="ntab" onclick="show('contact',this)">Contact</button>
+  </nav>
+
+  <!-- MAP -->
+  <div id="s-map" class="section-wrap">
+    <div class="sec-label">// geolocation tracker</div>
+    <div class="map-container">
+      <div class="map-title">📡 Field Origin — Nueva Ecija, Philippines</div>
+      <div class="map-svg-wrap">
+        <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="300" fill="#071525"/>
+          <!-- topo rings -->
+          <ellipse cx="320" cy="150" rx="280" ry="120" fill="none" stroke="rgba(29,180,122,0.06)" stroke-width="1"/>
+          <ellipse cx="320" cy="150" rx="240" ry="100" fill="none" stroke="rgba(29,180,122,0.07)" stroke-width="1"/>
+          <ellipse cx="320" cy="150" rx="195" ry="80" fill="none" stroke="rgba(29,180,122,0.08)" stroke-width="1"/>
+          <ellipse cx="320" cy="150" rx="150" ry="62" fill="none" stroke="rgba(29,180,122,0.1)" stroke-width="1"/>
+          <ellipse cx="320" cy="150" rx="105" ry="45" fill="none" stroke="rgba(29,180,122,0.12)" stroke-width="1"/>
+          <ellipse cx="320" cy="150" rx="65" ry="28" fill="none" stroke="rgba(29,180,122,0.15)" stroke-width="1"/>
+          <ellipse cx="320" cy="150" rx="30" ry="14" fill="none" stroke="rgba(29,180,122,0.2)" stroke-width="1"/>
+          <!-- grid -->
+          <line x1="0" y1="75" x2="640" y2="75" stroke="rgba(55,138,220,0.06)" stroke-width="0.5"/>
+          <line x1="0" y1="150" x2="640" y2="150" stroke="rgba(55,138,220,0.06)" stroke-width="0.5"/>
+          <line x1="0" y1="225" x2="640" y2="225" stroke="rgba(55,138,220,0.06)" stroke-width="0.5"/>
+          <line x1="160" y1="0" x2="160" y2="300" stroke="rgba(55,138,220,0.06)" stroke-width="0.5"/>
+          <line x1="320" y1="0" x2="320" y2="300" stroke="rgba(55,138,220,0.06)" stroke-width="0.5"/>
+          <line x1="480" y1="0" x2="480" y2="300" stroke="rgba(55,138,220,0.06)" stroke-width="0.5"/>
+          <!-- crosshairs -->
+          <line x1="320" y1="0" x2="320" y2="300" stroke="rgba(29,180,122,0.18)" stroke-width="0.5" stroke-dasharray="4,6"/>
+          <line x1="0" y1="150" x2="640" y2="150" stroke="rgba(29,180,122,0.18)" stroke-width="0.5" stroke-dasharray="4,6"/>
+          <!-- pulses -->
+          <circle cx="320" cy="150" r="6" fill="none" stroke="#1db47a" stroke-width="1.5" class="pulse-ring"/>
+          <circle cx="320" cy="150" r="6" fill="none" stroke="#1db47a" stroke-width="1" class="pulse-ring2"/>
+          <!-- dot -->
+          <circle cx="320" cy="150" r="5" fill="#1db47a"/>
+          <circle cx="320" cy="150" r="2" fill="#fff"/>
+          <!-- label -->
+          <rect x="333" y="138" width="138" height="24" rx="4" fill="rgba(10,22,40,0.88)" stroke="rgba(29,180,122,0.45)" stroke-width="0.5"/>
+          <text x="341" y="154" font-family="monospace" font-size="10" fill="#1db47a">Nueva Ecija, PH 🇵🇭</text>
+          <!-- coord labels -->
+          <text x="8" y="295" font-family="monospace" font-size="8" fill="rgba(55,138,220,0.4)">120°E</text>
+          <text x="295" y="295" font-family="monospace" font-size="8" fill="rgba(55,138,220,0.4)">121°E</text>
+          <text x="8" y="154" font-family="monospace" font-size="8" fill="rgba(55,138,220,0.4)">15°N</text>
+          <text x="8" y="79" font-family="monospace" font-size="8" fill="rgba(55,138,220,0.4)">16°N</text>
+          <!-- scan line -->
+          <line x1="0" y1="0" x2="640" y2="0" stroke="rgba(29,180,122,0.1)" stroke-width="2">
+            <animateTransform attributeName="transform" type="translate" from="0,0" to="0,300" dur="3s" repeatCount="indefinite"/>
+          </line>
+        </svg>
+      </div>
+      <div class="coord-panel">
+        <div class="coord-box">
+          <div class="coord-label">Latitude</div>
+          <div class="coord-val" id="lat-val">--</div>
+        </div>
+        <div class="coord-box">
+          <div class="coord-label">Longitude</div>
+          <div class="coord-val" id="lng-val">--</div>
+        </div>
+        <div class="coord-box">
+          <div class="coord-label">Status</div>
+          <div class="coord-val" style="color:#fac775;font-size:11px;" id="status-val">ACQUIRING</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="s-about" class="section-wrap hidden">
+    <div class="sec-label">// profile</div>
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🎓</div>
+        <div>
+          <div class="card-title">BS Agricultural and Biosystems Engineering</div>
+          <div class="card-sub">Central Luzon State University · Graduated July 2025</div>
+        </div>
+      </div>
+      <div class="card-body">Major in Land and Water Resources Engineering.</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🗺️</div>
+        <div>
+          <div class="card-title">Thesis Research</div>
+          <div class="card-sub">Assessment of Soil Erosion Rates in Watersheds of SWIS, Nueva Ecija</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>Integrated MUSLE with QGIS to model soil erosion rates and generate thematic risk maps for watershed planning.</li>
+          <li>Conducted field site assessments — soil sampling (auger method), drone aerial surveys, and ground validation with BSWM engineers.</li>
+          <li>Processed hydrological and soil data in Excel using regression and F-tests to determine erosion hotspots.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">📜</div>
+        <div>
+          <div class="card-title">Licensure &amp; Certifications</div>
+          <div class="card-sub">December 2025</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>Passed: Agricultural and Biosystems Engineer Licensure Examination (PRC)</li>
+          <li>Certificate of Completion: QGIS Workshop — Comprehensive Geospatial Analysis &amp; Mapping</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="s-projects" class="section-wrap hidden">
+    <div class="sec-label">// field projects — click to explore</div>
+    <div class="cards-grid">
+      <div class="proj-card" onclick="openModal('thesis')">
+        <div class="proj-icon">🗺️</div>
+        <div class="proj-tag">THESIS · 2025</div>
+        <div class="proj-title">Soil Erosion Watershed Assessment</div>
+        <div class="proj-desc">MUSLE + QGIS modeling for SWIS watersheds in Nueva Ecija.</div>
+        <div class="proj-more">View details →</div>
+      </div>
+      <div class="proj-card" onclick="openModal('qgis')">
+        <div class="proj-icon">🛰️</div>
+        <div class="proj-tag">CERTIFICATION · 2025</div>
+        <div class="proj-title">QGIS Geospatial Analysis</div>
+        <div class="proj-desc">Comprehensive mapping, spatial analysis, and risk map generation.</div>
+        <div class="proj-more">View details →</div>
+      </div>
+      <div class="proj-card" onclick="openModal('amtec')">
+        <div class="proj-icon">⚙️</div>
+        <div class="proj-tag">OJT · 2024</div>
+        <div class="proj-title">Agri Machinery Testing</div>
+        <div class="proj-desc">Hands-on evaluation at AMTEC, University of the Philippines Los Baños.</div>
+        <div class="proj-more">View details →</div>
+      </div>
+      <div class="proj-card" onclick="openModal('fieldwork')">
+        <div class="proj-icon">🌾</div>
+        <div class="proj-tag">FIELDWORK · 2024</div>
+        <div class="proj-title">Field Site Assessments</div>
+        <div class="proj-desc">Drone surveys, soil sampling, and ground validation with BSWM engineers.</div>
+        <div class="proj-more">View details →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div id="s-experience" class="section-wrap hidden">
+    <div class="sec-label">// field log</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">DEC 2025</div>
+        <div class="tl-title">Licensed Agricultural &amp; Biosystems Engineer</div>
+        <div class="tl-org">Professional Regulation Commission (PRC)</div>
+        <div class="tl-desc">Passed the national licensure examination. Officially registered and licensed to practice Agricultural and Biosystems Engineering in the Philippines.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">DEC 2025</div>
+        <div class="tl-title">QGIS Workshop Certificate</div>
+        <div class="tl-org">Comprehensive Geospatial Analysis and Mapping</div>
+        <div class="tl-desc">Completed a comprehensive workshop covering spatial analysis, layer management, and thematic map generation using QGIS.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">JUL 2025</div>
+        <div class="tl-title">BS Agricultural and Biosystems Engineering</div>
+        <div class="tl-org">Central Luzon State University · Major: Land and Water Resources Engineering</div>
+        <div class="tl-desc">Graduated with a thesis focused on geospatial assessment of soil erosion rates in Nueva Ecija watersheds using QGIS and MUSLE.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">JUN – JUL 2024</div>
+        <div class="tl-title">On-the-Job Training</div>
+        <div class="tl-org">AMTEC — University of the Philippines Los Baños (UPLB)</div>
+        <div class="tl-desc">Evaluated and tested agricultural machinery at the Agricultural Machinery Testing and Evaluation Center alongside UPLB engineers and researchers.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">JUL 2024</div>
+        <div class="tl-title">Seminars &amp; Trainings</div>
+        <div class="tl-org">Central Luzon State University</div>
+        <div class="tl-desc">Attended: Honing Communication &amp; Proposal-Making Skills · Writing Proposals for Science R&amp;D · Gender and Development Training.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="s-skills" class="section-wrap hidden">
+    <div class="sec-label">// technical stack</div>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-name">QGIS</div>
+        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        <div class="skill-tags"><span class="skill-tag">Mapping</span><span class="skill-tag">Spatial Analysis</span><span class="skill-tag">Risk Maps</span></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Field Engineering</div>
+        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        <div class="skill-tags"><span class="skill-tag">Soil Sampling</span><span class="skill-tag">Drone Survey</span></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Data Analytics</div>
+        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        <div class="skill-tags"><span class="skill-tag">Excel</span><span class="skill-tag">Regression</span><span class="skill-tag">F-tests</span></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Technical Writing</div>
+        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        <div class="skill-tags"><span class="skill-tag">Research</span><span class="skill-tag">Proposals</span><span class="skill-tag">Reports</span></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Agri Machinery</div>
+        <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+        <div class="skill-tags"><span class="skill-tag">Testing</span><span class="skill-tag">Evaluation</span></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Languages</div>
+        <div class="skill-bar"><div class="skill-fill" data-width="100"></div></div>
+        <div class="skill-tags"><span class="skill-tag">English</span><span class="skill-tag">Filipino</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="s-contact" class="section-wrap hidden">
+    <div class="sec-label">// transmit a message</div>
+    <div class="form-card">
+      <div id="form-wrap">
+        <div class="form-row">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" placeholder="e.g. Maria Santos" id="f-name"/>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Your Email</label>
+          <input class="form-input" type="email" placeholder="e.g. maria@email.com" id="f-email"/>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Subject</label>
+          <input class="form-input" type="text" placeholder="e.g. Project Collaboration" id="f-subject"/>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Write your message here..." id="f-msg"></textarea>
+        </div>
+        <button class="form-btn" onclick="submitForm()">📡 Send Signal</button>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="s-icon">✅</div>
+        <p>Signal transmitted successfully!<br/>Adrian will get back to you soon.</p>
+      </div>
+    </div>
+    <div class="contact-info">
+      <div class="c-row"><div class="c-ico">📧</div>adrianguiao.robert@gmail.com</div>
+      <div class="c-row"><div class="c-ico">📞</div>0918 · 941 · 0521</div>
+      <div class="c-row"><div class="c-ico">📍</div>South Poblacion, Gabaldon, Nueva Ecija</div>
+    </div>
+  </div>
+
+  <footer>// ADRIAN ROBERT M. GUIAO · PORTFOLIO · 2025</footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeModalBg(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon" id="m-icon"></div>
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-tag" id="m-tag"></div>
+    <div class="modal-body" id="m-body"></div>
+    <div class="modal-tools" id="m-tools"></div>
+  </div>
+</div>
+
+<script>
+const projects = {
+  thesis:{
+    icon:'🗺️',title:'Soil Erosion Watershed Assessment',tag:'THESIS · 2025',
+    body:`<b>Assessment of Soil Erosion Rates in Watersheds of Selected Small Water Impounding Systems (SWIS) in Nueva Ecija.</b><ul>
+      <li>Integrated the Modified Universal Soil Loss Equation (MUSLE) with QGIS to model soil erosion rates across multiple watershed sites.</li>
+      <li>Generated thematic risk maps for watershed planning, used as reference by local engineering teams.</li>
+      <li>Processed hydrological and soil data using regression and F-tests in Excel to identify erosion hotspots.</li>
+      <li>Collaborated with Bureau of Soils and Water Management (BSWM) engineers for field ground validation.</li>
+    </ul>`,
+    tools:['QGIS','MUSLE','Microsoft Excel','Drone Survey','Statistical Analysis','Watershed Planning']
+  },
+  qgis:{
+    icon:'🛰️',title:'QGIS Comprehensive Geospatial Analysis',tag:'CERTIFICATION · DEC 2025',
+    body:`<b>Certificate of Completion — QGIS Workshop on Comprehensive Geospatial Analysis and Mapping.</b><ul>
+      <li>Mastered spatial analysis workflows and multi-layer management in QGIS.</li>
+      <li>Produced data-driven thematic maps and spatial visualizations for engineering applications.</li>
+      <li>Applied geospatial techniques to real-world agricultural and environmental problems.</li>
+    </ul>`,
+    tools:['QGIS','Spatial Analysis','Thematic Mapping','Data Visualization','Layer Management']
+  },
+  amtec:{
+    icon:'⚙️',title:'Agricultural Machinery Testing — AMTEC UPLB',tag:'OJT · JUN–JUL 2024',
+    body:`<b>On-the-Job Training at the Agricultural Machinery Testing and Evaluation Center, University of the Philippines Los Baños.</b><ul>
+      <li>Evaluated and tested agricultural equipment following standard AMTEC protocols.</li>
+      <li>Gained hands-on experience in machinery performance assessment and documentation.</li>
+      <li>Worked alongside UPLB engineers and researchers in a professional laboratory environment.</li>
+    </ul>`,
+    tools:['Agricultural Machinery','Equipment Testing','Technical Documentation','Field Protocols','AMTEC Standards']
+  },
+  fieldwork:{
+    icon:'🌾',title:'Field Site Assessments',tag:'FIELDWORK · 2024',
+    body:`<b>Technical field assessments conducted across watershed sites in Nueva Ecija.</b><ul>
+      <li>Performed soil sampling using the auger method across multiple field sites.</li>
+      <li>Conducted drone aerial surveys for terrain mapping and high-resolution spatial data collection.</li>
+      <li>Coordinated ground validation exercises with Bureau of Soils and Water Management (BSWM) engineers.</li>
+      <li>Compiled and processed raw field data for thesis hydrological analysis.</li>
+    </ul>`,
+    tools:['Soil Sampling','Drone Survey','Ground Validation','BSWM Coordination','Data Collection','Auger Method']
+  }
+};
+
+function openModal(id){
+  const p = projects[id];
+  document.getElementById('m-icon').textContent = p.icon;
+  document.getElementById('m-title').textContent = p.title;
+  document.getElementById('m-tag').textContent = p.tag;
+  document.getElementById('m-body').innerHTML = p.body;
+  document.getElementById('m-tools').innerHTML = p.tools.map(t=>`<span class="tool-chip">${t}</span>`).join('');
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+function closeModalBg(e){if(e.target===document.getElementById('modal-bg'))closeModal();}
+
+function show(id, btn){
+  ['map','about','projects','experience','skills','contact'].forEach(s=>{
+    const el = document.getElementById('s-'+s);
+    el.classList.add('hidden');
+  });
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('active'));
+  const target = document.getElementById('s-'+id);
+  target.classList.remove('hidden');
+  // re-trigger animation
+  target.style.animation='none';
+  target.offsetHeight;
+  target.style.animation='';
+  btn.classList.add('active');
+
+  // animate skill bars when skills tab opens
+  if(id==='skills'){
+    setTimeout(()=>{
+      document.querySelectorAll('.skill-fill').forEach(el=>{
+        el.style.width = el.getAttribute('data-width')+'%';
+      });
+    },100);
+  }
+}
+
+function submitForm(){
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+  if(!name||!email||!msg){alert('Please fill in your name, email, and message.');return;}
+  document.getElementById('form-wrap').style.display='none';
+  document.getElementById('form-success').style.display='block';
+}
+
+// Coordinate animation
+let progress = 0;
+function animateCoords(){
+  if(progress < 100){
+    progress += 2;
+    const lat = (Math.random()*30-5).toFixed(4);
+    const lng = (Math.random()*30+100).toFixed(4);
+    document.getElementById('live-coords').textContent = `// scanning... ${lat}° N, ${lng}° E`;
+    document.getElementById('lat-val').textContent = lat+'° N';
+    document.getElementById('lng-val').textContent = lng+'° E';
+    setTimeout(animateCoords, 55);
+  } else {
+    document.getElementById('live-coords').textContent = '// 15.7167° N, 121.2167° E — Nueva Ecija, PH';
+    document.getElementById('lat-val').textContent = '15.7167° N';
+    document.getElementById('lng-val').textContent = '121.2167° E';
+    document.getElementById('status-val').textContent = 'LOCKED ON';
+    document.getElementById('status-val').style.color = '#1db47a';
+  }
+}
+setTimeout(animateCoords, 500);
+</script>
+</body>
+</html>
